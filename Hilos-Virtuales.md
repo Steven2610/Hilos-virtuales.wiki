@@ -84,3 +84,54 @@ CPU-bound tasks: Si tu tarea implica un uso intensivo de la CPU (cálculos matem
 Problemas de "Pinning" persistentes: Si tu código se ve obligado a usar synchronized con E/S bloqueante o bibliotecas nativas que no son compatibles con hilos virtuales y no puedes refactorizar, entonces los hilos virtuales podrían no ofrecer beneficios en esas secciones críticas.
 
 Monitoreo y herramientas no adaptadas: En un entorno de producción, si tus herramientas de monitoreo no están preparadas para hilos virtuales, podrías tener puntos ciegos.
+
+
+# estructuras de concurrencia
+Las estructuras de concurrencia en Java permiten ejecutar múltiples tareas simultáneamente, mejorando el rendimiento y la eficiencia de las aplicaciones. Aquí tienes algunas de las más utilizadas:
+
+Principales estructuras de concurrencia en Java
+Multithreading 🧵
+
+Uso de múltiples hilos dentro de un proceso.
+
+Cada hilo se ejecuta de manera independiente.
+
+Se gestiona con la clase Thread o ExecutorService.
+
+Actor Model
+
+Comunicación entre entidades independientes mediante mensajes.
+
+Evita el uso de bloqueos y sincronización manual.
+
+Implementado en frameworks como Akka.
+
+Fork/Join Framework
+
+Divide tareas grandes en subtareas más pequeñas que pueden ejecutarse en paralelo.
+
+Utiliza el patrón divide y vencerás.
+
+Se gestiona con ForkJoinPool.
+
+Semáforos y Locks
+
+Controlan el acceso a recursos compartidos.
+
+Semaphore limita el número de hilos que pueden acceder a un recurso.
+
+ReentrantLock ofrece más control que synchronized.
+
+Colas Concurrentes
+
+Permiten la comunicación segura entre hilos.
+
+Ejemplos: ConcurrentLinkedQueue, BlockingQueue.
+
+Hilos Virtuales 🏎️
+
+Introducidos en Java 21.
+
+Permiten ejecutar millones de hilos sin sobrecargar el sistema operativo.
+
+Se crean con Thread.startVirtualThread().
